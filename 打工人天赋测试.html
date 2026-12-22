@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>打工人天赋测试｜你的职场超能力是什么</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#1a2340,#2b3a67 55%,#4a5a8a);min-height:100vh;color:#fff;display:flex;justify-content:center;padding:20px 14px}
+.wrap{width:100%;max-width:480px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:28px 22px;backdrop-filter:blur(6px)}
+.badge{display:inline-block;background:#ffd34d;color:#5a4300;font-weight:700;font-size:13px;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+h1{font-size:30px;line-height:1.3;margin-bottom:10px}
+.sub{opacity:.85;line-height:1.7;font-size:15px;margin-bottom:22px}
+.btn{display:block;width:100%;padding:15px;border:none;border-radius:14px;background:#ffd34d;color:#3d2e00;font-size:17px;font-weight:700;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.opt{display:block;width:100%;text-align:left;padding:15px 16px;margin-bottom:12px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:16px;line-height:1.5;cursor:pointer}
+.opt:active{background:rgba(255,211,77,.25)}
+.bar{height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:#ffd34d;border-radius:99px;transition:width .3s}
+.qnum{font-size:13px;opacity:.75;margin-bottom:8px}
+.qtext{font-size:20px;font-weight:700;line-height:1.5;margin-bottom:20px}
+.emoji{font-size:64px;text-align:center;margin:6px 0 10px}
+.rname{text-align:center;font-size:28px;font-weight:800;margin-bottom:6px}
+.rtag{text-align:center;color:#ffd34d;font-size:15px;margin-bottom:18px}
+.rdesc{line-height:1.85;font-size:15.5px;margin-bottom:16px}
+.rlist{background:rgba(255,255,255,.07);border-radius:14px;padding:16px 18px;line-height:1.9;font-size:15px;margin-bottom:16px}
+.rlist b{color:#ffd34d}
+.score{font-size:14px;line-height:2}
+.score .row{display:flex;align-items:center;gap:10px}
+.score .lab{width:86px;flex:none}
+.score .track{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.score .track i{display:block;height:100%;background:#ffd34d}
+.tip{text-align:center;opacity:.75;font-size:13px;margin-top:16px;line-height:1.7}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 首页 -->
+  <div class="card" id="home">
+    <span class="badge">12道题 · 1分钟测完</span>
+    <h1>打工人天赋测试<br>你的职场超能力是什么？</h1>
+    <p class="sub">同样是打工，有人靠嘴、有人靠脑、有人靠手稳。12道日常选择题，测出你最被低估的那项天赋，还有最适合你的岗位方向。</p>
+    <button class="btn" onclick="start()">开始测试</button>
+    <p class="tip">凭第一感觉选，别想太久<br>本测试为趣味娱乐，结果仅供参考</p>
+  </div>
+
+  <!-- 答题 -->
+  <div class="card hidden" id="quiz">
+    <div class="bar"><i id="prog" style="width:0%"></i></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+  </div>
+
+  <!-- 结果 -->
+  <div class="card hidden" id="result">
+    <div class="emoji" id="remoji"></div>
+    <div class="rname" id="rname"></div>
+    <div class="rtag" id="rtag"></div>
+    <p class="rdesc" id="rdesc"></p>
+    <div class="rlist" id="rlist"></div>
+    <div class="score" id="score"></div>
+    <p class="tip">截图保存你的结果，发给同事测测他们是哪一型<br>本测试为趣味娱乐，结果仅供参考，不构成职业建议</p>
+    <button class="btn" style="margin-top:14px" onclick="location.reload()">再测一次</button>
+  </div>
+</div>
+
+<script>
+// 六型：S谋略家 C沟通者 E执行者 R研究者 D创意者 G守护者
+var TYPES={
+ S:{emoji:"♟️",name:"谋略家",tag:"走一步看三步的布局型选手",
+    desc:"你天生会算账：做事之前先想清楚目标、路径和退路。别人还在埋头干，你已经把坑都标出来了。你的天赋不是勤快，是判断力——知道什么值得做、什么该放弃。",
+    fit:"产品、运营策略、项目管理、经营分析",warn:"想太多容易迟迟不动手，先完成再完美",mate:"执行者（你指方向，他落地）"},
+ C:{emoji:"🎤",name:"沟通者",tag:"三句话把事说清的连接型选手",
+    desc:"你最大的本事是把复杂的事讲明白、把僵住的局面聊活。会议冷场你能救，客户难搞你能顺。你的天赋在嘴上，更在共情——你听得懂别人没说出口的那句。",
+    fit:"销售、商务、公关、培训、客户成功",warn:"别把所有时间花在协调上，留点给自己的产出",mate:"研究者（你表达，他供弹药）"},
+ E:{emoji:"🚀",name:"执行者",tag:"说干就干的推进型选手",
+    desc:"你不爱开会，你爱交付。任务到你手里就有回音，deadline对你不是压力是兴奋剂。你的天赋是可靠——团队里总得有个人，说到做到，那个人就是你。",
+    fit:"项目交付、运营执行、供应链、现场管理",warn:"别只顾低头赶路，偶尔抬头确认方向没错",mate:"谋略家（他定目标，你冲锋）"},
+ R:{emoji:"🔍",name:"研究者",tag:"刨根问底的深挖型选手",
+    desc:"你对「为什么」有执念。别人接受结论，你要看数据；别人凭感觉，你要查到底。你的天赋是深度——在一个领域钻得比谁都深，慢慢就成了不可替代的那个人。",
+    fit:"数据分析、技术研发、法务合规、行业研究",warn:"别在细节里出不来，80分先交卷",mate:"沟通者（你出结论，他讲故事）"},
+ D:{emoji:"🎨",name:"创意者",tag:"脑洞清奇的破局型选手",
+    desc:"你的脑子不走寻常路。大家卡住的时候，你总能冒出一个「还能这样？」的想法。你的天赋是新意——在越来越卷的职场里，能想出新打法的人最稀缺。",
+    fit:"内容策划、品牌、设计、新媒体、产品创新",warn:"想法要落地才算数，找个执行者搭档",mate:"执行者（你出点子，他做出来）"},
+ G:{emoji:"🛡️",name:"守护者",tag:"稳如磐石的兜底型选手",
+    desc:"你不抢风头，但有你在大家就安心。流程、细节、风险，你都盯得住；出事的时候，第一个被想起的就是你。你的天赋是稳定——这是很多团队最缺、也最晚被发现的价值。",
+    fit:"质量、安全、财务、行政人事、风控",warn:"别把所有兜底都揽在自己身上，学会说不",mate:"创意者（他闯祸，你收尾……开玩笑的，是互补）"}
+};
+var Q=[
+ {t:"周一早上打开邮箱，30封未读，你的第一反应是？",o:[["先扫一遍，按重要程度排好再处理","S"],["挑最急的先回，边回边推进","E"],["看看有没有需要我协调的人和事","C"],["先看数据/附件，把背景搞清楚","R"]]},
+ {t:"团队接到一个没人做过的新项目，你最想负责哪部分？",o:[["定方向和打法，拆解目标","S"],["想一个让人眼前一亮的创意方案","D"],["把活儿排期推进，保证按时交付","E"],["研究同行怎么做，找可借鉴的经验","R"]]},
+ {t:"开会时大家吵起来了，你通常会？",o:[["把各方诉求翻译一遍，找共同点","C"],["拿出数据说话，谁对谁错看证据","R"],["提议先定个截止时间，倒推决策","E"],["想个第三种方案，绕开争论点","D"]]},
+ {t:"同事夸你时，最常说的一句话是？",o:[["「有你在就放心」","G"],["「你这脑子怎么想的」","D"],["「你办事我放心，交给你准没错」","E"],["「你一说我就明白了」","C"]]},
+ {t:"选工作时，你最看重什么？",o:[["能学到真本事，越钻越深","R"],["有发挥空间，不被条条框框管着","D"],["稳定靠谱，福利待遇有保障","G"],["能接触很多人，舞台够大","C"]]},
+ {t:"项目临近交付，突然发现一个大bug，你会？",o:[["立刻评估影响范围，决定改不改、怎么改","S"],["通宵也要修好，先交付再说","E"],["先同步所有相关方，管理预期","C"],["复盘为什么会出现，防止下次再犯","G"]]},
+ {t:"你的桌面/工位状态是？",o:[["东西不多，但每样都在固定位置","G"],["贴满便利贴，灵感随手记","D"],["待办清单列得明明白白，划掉一项爽一次","E"],["资料按主题归档，找什么都快","R"]]},
+ {t:"老板让你汇报工作，你的风格是？",o:[["先讲结论和判断，再讲依据","S"],["讲个生动的故事/案例开场","C"],["用图表和数据说话，条理分明","R"],["直接说进度：完成了什么、还差什么","E"]]},
+ {t:"周末团建，你最可能扮演的角色？",o:[["组织者：订场地、排流程、算预算","G"],["气氛组：有你在不冷场","C"],["策划组：想出好玩的新玩法","D"],["幕后组：拍照记录、整理照片","R"]]},
+ {t:"面对一个重复又枯燥的任务，你会？",o:[["想办法自动化/优化流程，一劳永逸","D"],["定个节奏，保质保量做完","G"],["拆成小块，每天推进一点","E"],["研究有没有更聪明的做法规律","R"]]},
+ {t:"你最受不了哪种同事？",o:[["没计划、想到哪做到哪的","S"],["只会说不会做的","E"],["不听人说话、沟通费劲的","C"],["粗心大意、总出低级错误的","G"]]},
+ {t:"如果可以选一种超能力，你选？",o:[["预知未来：提前看到结果","S"],["读心术：知道别人在想什么","C"],["分身术：同时推进好几件事","E"],["灵感泉涌：永远有新点子","D"]]}
+];
+var idx=0,score={S:0,C:0,E:0,R:0,D:0,G:0};
+function start(){document.getElementById('home').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
+function render(){
+ var q=Q[idx];
+ document.getElementById('prog').style.width=(idx/Q.length*100)+'%';
+ document.getElementById('qnum').textContent='第 '+(idx+1)+' / '+Q.length+' 题';
+ document.getElementById('qtext').textContent=q.t;
+ var box=document.getElementById('opts');box.innerHTML='';
+ q.o.forEach(function(o){
+   var b=document.createElement('button');b.className='opt';b.textContent=o[0];
+   b.onclick=function(){score[o[1]]++;idx++;idx<Q.length?render():show();};
+   box.appendChild(b);
+ });
+}
+function show(){
+ document.getElementById('quiz').classList.add('hidden');
+ document.getElementById('result').classList.remove('hidden');
+ var sorted=Object.keys(score).sort(function(a,b){return score[b]-score[a]});
+ var top=TYPES[sorted[0]],second=TYPES[sorted[1]];
+ document.getElementById('remoji').textContent=top.emoji;
+ document.getElementById('rname').textContent='你的职场超能力：'+top.name;
+ document.getElementById('rtag').textContent=top.tag;
+ document.getElementById('rdesc').textContent=top.desc;
+ document.getElementById('rlist').innerHTML=
+  '<b>适合方向：</b>'+top.fit+'<br>'+
+  '<b>小心这个坑：</b>'+top.warn+'<br>'+
+  '<b>最佳搭档：</b>'+top.mate+'<br>'+
+  '<b>你的第二天赋：</b>'+second.name+'——'+second.tag;
+ var max=Math.max.apply(null,Object.values(score))||1;
+ var html='';
+ sorted.forEach(function(k){
+   html+='<div class="row"><span class="lab">'+TYPES[k].emoji+' '+TYPES[k].name+'</span><span class="track"><i style="width:'+(score[k]/max*100)+'%"></i></span><span>'+score[k]+'</span></div>';
+ });
+ document.getElementById('score').innerHTML=html;
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
